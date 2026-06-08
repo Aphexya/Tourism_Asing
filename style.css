@@ -1,0 +1,1405 @@
+/* ============================================================
+   TourismAsing — style.css
+   Tema: Premium Editorial Travel Journal
+   "Seperti halaman majalah pariwisata cetak mewah"
+   Font: Playfair Display (display/editorial) + DM Sans (body)
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (VARIABEL GLOBAL)
+   ---------------------------------------------------------- */
+:root {
+  /* Palet Warna Utama: Perkamen & Earth Tones */
+  --clr-bg:          #e8e0d0;       /* Latar: krem perkamen lebih gelap & hangat */
+  --clr-bg-alt:      #f0ebe0;       /* Panel header & footer: krem muda */
+  --clr-surface:     #fdfbf7;       /* Kartu: putih gading — kontras jelas dari latar */
+  --clr-surface-2:   #f6f2ea;       /* Input area: krem sangat muda */
+  --clr-border:      #d4c9b5;       /* Garis tipis alami */
+  --clr-border-2:    #bdb09e;       /* Garis sedikit lebih gelap */
+  --clr-border-dark: #a09080;       /* Garis tegas */
+
+  /* Aksen Utama: Terracotta Hangat */
+  --clr-accent:       #c87a53;      /* Terracotta primer */
+  --clr-accent-dark:  #a5603e;      /* Terracotta gelap (hover) */
+  --clr-accent-light: #e8a07a;      /* Terracotta terang */
+  --clr-accent-dim:   rgba(200, 122, 83, 0.10);
+
+  /* Aksen Sekunder: Emas Keramik Kuno */
+  --clr-gold:         #c9a84c;
+  --clr-gold-dim:     rgba(201, 168, 76, 0.12);
+  --clr-gold-muted:   #a88b3a;
+
+  /* Aksen Hijau Sage/Zaitun */
+  --clr-sage:         #4d6251;
+  --clr-sage-light:   #6b8471;
+  --clr-sage-dim:     rgba(77, 98, 81, 0.10);
+
+  /* Aksen Biru Dusty (menggantikan teal digital) */
+  --clr-blue-dust:    #5a7c8e;
+  --clr-blue-dim:     rgba(90, 124, 142, 0.12);
+
+  /* Teks */
+  --clr-text-primary:   #2c221e;    /* Arang cokelat gelap — nyaman dibaca */
+  --clr-text-secondary: #6b5a52;    /* Cokelat sedang */
+  --clr-text-muted:     #9c8a7f;    /* Cokelat pudar */
+  --clr-text-light:     #c4b0a5;    /* Sangat pudar — dekorasi */
+
+  /* Warna Semantik (dikalibrasi ke earth tones) */
+  --clr-success:    var(--clr-sage);
+  --clr-warning:    var(--clr-gold-muted);
+  --clr-info:       var(--clr-blue-dust);
+
+  /* Tipografi */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+
+  /* Border Radius — lebih organik, bukan sudut komputer */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+
+  /* Shadow — natural & warm, bukan neon */
+  --shadow-card: 0 2px 12px rgba(44, 34, 30, 0.07), 0 1px 3px rgba(44, 34, 30, 0.04);
+  --shadow-hover: 0 6px 28px rgba(44, 34, 30, 0.11), 0 2px 6px rgba(44, 34, 30, 0.06);
+
+  /* Transisi */
+  --transition-fast:   150ms ease;
+  --transition-normal: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Lebar Konten Maksimal */
+  --content-max: 1200px;
+}
+
+/* ----------------------------------------------------------
+   2. RESET & BASE
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* ----------------------------------------------------------
+   3. LATAR BELAKANG DEKORATIF
+   ---------------------------------------------------------- */
+
+/* Tekstur grain halus — seperti kertas majalah cetak */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Blob ambient hangat — glow terracotta & emas sangat lembut */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+}
+
+.blob-1 {
+  width: 700px;
+  height: 700px;
+  top: -250px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(200, 122, 83, 0.06) 0%, transparent 70%);
+}
+
+.blob-2 {
+  width: 550px;
+  height: 550px;
+  top: 35%;
+  right: -180px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+}
+
+.blob-3 {
+  width: 450px;
+  height: 450px;
+  bottom: 5%;
+  left: 25%;
+  background: radial-gradient(circle, rgba(77, 98, 81, 0.04) 0%, transparent 70%);
+}
+
+/* Konten di atas layer dekoratif */
+.site-header,
+.main-container,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------
+   4. HEADER / HERO — Gaya Majalah Editorial
+   ---------------------------------------------------------- */
+.site-header {
+  padding: var(--space-3xl) var(--space-xl) var(--space-2xl);
+  text-align: center;
+  border-bottom: 2px solid var(--clr-border-dark);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--clr-bg-alt);
+}
+
+/* Garis dekoratif tipis di atas header — seperti kop majalah */
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--clr-accent);
+}
+
+/* Garis dekoratif kecil bawah (ornamen) */
+.site-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--clr-accent);
+}
+
+.header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  animation: fadeInDown 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Label "Popular Tourist Destinations" — seperti keterangan rubrik majalah */
+.header-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: var(--space-lg);
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  opacity: 0.5;
+  animation: none; /* Matikan animasi pulse — terlalu digital */
+}
+
+/* Judul utama editorial besar */
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+/* "Tourism" — italic elegan seperti judul majalah tua */
+.title-line-1 {
+  font-style: italic;
+  color: var(--clr-text-primary);
+}
+
+/* "Asing" — tegak, warna terracotta, kontras kuat */
+.title-ai {
+  color: var(--clr-accent);
+  font-style: normal;
+  font-weight: 900;
+  margin-left: 0.06em;
+  /* Tidak ada glow/shadow digital */
+}
+
+/* Subjudul */
+.site-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--clr-text-secondary);
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto var(--space-xl);
+  font-weight: 400;
+}
+
+/* Tag fitur — seperti daftar rubrik majalah */
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.72rem;
+}
+
+.ftag {
+  padding: 4px 14px;
+  border-radius: 0; /* Sudut tajam — gaya cetak */
+  border: 1px solid var(--clr-border-dark);
+  color: var(--clr-text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 500;
+  background: transparent;
+}
+
+.ftag-sep {
+  color: var(--clr-accent);
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* ----------------------------------------------------------
+   5. KONTAINER UTAMA
+   ---------------------------------------------------------- */
+.main-container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+/* ----------------------------------------------------------
+   6. PANEL INPUT — Gaya Halaman Jurnal
+   ---------------------------------------------------------- */
+.search-panel {
+  background: var(--clr-bg-alt);
+  border: 1px solid var(--clr-border);
+  border-top: 3px solid var(--clr-accent);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: var(--space-2xl);
+  position: relative;
+  animation: fadeInUp 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  box-shadow: var(--shadow-card);
+}
+
+/* Tidak ada garis emas neon di kiri — diganti dengan border-top solid */
+.search-panel::before {
+  display: none;
+}
+
+/* Header panel */
+.search-panel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* Nomor besar ala editorial majalah — sekarang lebih tipografi, kurang hiasan */
+.panel-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--clr-accent);
+  opacity: 0.18;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.panel-title-group {
+  flex: 1;
+  padding-top: 0.25rem;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1.25;
+}
+
+.panel-desc {
+  font-size: 0.875rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.65;
+}
+
+/* ----------------------------------------------------------
+   7. NATURAL LANGUAGE INPUT — Seperti Kotak Surat Pembaca
+   ---------------------------------------------------------- */
+.nli-wrapper {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.nli-textarea {
+  display: block;
+  width: 100%;
+  background: var(--clr-surface-2);
+  color: var(--clr-text-primary);
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-lg);
+  font-size: 0.975rem;
+  line-height: 1.8;
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  caret-color: var(--clr-accent);
+}
+
+.nli-textarea::placeholder {
+  color: var(--clr-text-light);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.nli-textarea:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(200, 122, 83, 0.08);
+  outline: none;
+  background: var(--clr-bg-alt);
+}
+
+/* Sudut dekoratif gaya cetak tipografi */
+.nli-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.nli-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--clr-accent);
+  border-left: 2px solid var(--clr-accent);
+  border-radius: 0;
+}
+
+.nli-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--clr-accent);
+  border-right: 2px solid var(--clr-accent);
+  border-radius: 0;
+}
+
+/* ----------------------------------------------------------
+   8. TOMBOL CONTOH KUERI CEPAT — Gaya Label Rubrik
+   ---------------------------------------------------------- */
+.quick-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.quick-label {
+  font-size: 0.72rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.quick-btn {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--clr-text-secondary);
+  padding: 5px 13px;
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  background: var(--clr-surface);
+  letter-spacing: 0.01em;
+}
+
+.quick-btn:hover {
+  color: var(--clr-accent);
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-dim);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(200, 122, 83, 0.12);
+}
+
+/* ----------------------------------------------------------
+   9. TOMBOL AKSI — Gaya Tombol Cetak Premium
+   ---------------------------------------------------------- */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* Tombol primer: Terracotta solid */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.875rem 2.25rem;
+  background: var(--clr-accent);
+  color: #fdfbf7;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 10px rgba(200, 122, 83, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--clr-accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(200, 122, 83, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(200, 122, 83, 0.2);
+}
+
+/* Shimmer tetap ada tapi lebih natural */
+.btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn-primary:hover .btn-shimmer {
+  left: 130%;
+}
+
+/* Tombol sekunder: Outline natural */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.875rem 1.75rem;
+  background: transparent;
+  color: var(--clr-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border-2);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+  color: var(--clr-text-primary);
+  border-color: var(--clr-border-dark);
+  background: rgba(44, 34, 30, 0.04);
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------
+   10. RESULTS SECTION
+   ---------------------------------------------------------- */
+.results-section {
+  min-height: 200px;
+}
+
+/* ----------------------------------------------------------
+   11. LOADING STATE — Seperti Halaman Sedang Dicetak
+   ---------------------------------------------------------- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-3xl) var(--space-xl);
+  text-align: center;
+}
+
+/* Spinner diubah: sederhana, elegan — bukan cincin neon */
+.loading-spinner {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-sm);
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--clr-border);
+  border-top-color: var(--clr-accent);
+  animation: spin 1.3s linear infinite;
+}
+
+/* Ring ke-2: warna sage (bukan teal digital) */
+.spinner-ring--2 {
+  inset: 8px;
+  border-top-color: var(--clr-sage);
+  animation-duration: 1.0s;
+  animation-direction: reverse;
+}
+
+/* Ring ke-3: warna emas keramik (bukan neon) */
+.spinner-ring--3 {
+  inset: 16px;
+  border-top-color: rgba(201, 168, 76, 0.5);
+  animation-duration: 1.7s;
+}
+
+.loading-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--clr-text-primary);
+}
+
+.loading-dots::after {
+  content: '';
+  animation: dots 1.6s steps(4, end) infinite;
+}
+
+/* Teks sub-loading sudah diubah di HTML */
+.loading-sub {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------
+   12. INFO FILTER BAR — Catatan Editor Yang Rapi
+   ---------------------------------------------------------- */
+.filter-info-bar {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid;
+  font-size: 0.825rem;
+  animation: fadeIn var(--transition-normal);
+  background: var(--clr-bg-alt);
+}
+
+.filter-info-bar.mode-normal {
+  border-color: var(--clr-sage);
+  color: var(--clr-sage);
+  border-right: 1px solid var(--clr-border);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.filter-info-bar.mode-relax1 {
+  border-color: var(--clr-gold-muted);
+  color: var(--clr-gold-muted);
+  border-right: 1px solid var(--clr-border);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.filter-info-bar.mode-relax2 {
+  border-color: var(--clr-blue-dust);
+  color: var(--clr-blue-dust);
+  border-right: 1px solid var(--clr-border);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.filter-info-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.filter-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------
+   13. RESULTS HEADER
+   ---------------------------------------------------------- */
+.results-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--clr-border-dark);
+  animation: fadeInUp 0.5s ease both;
+}
+
+/*  ----------------------------------------------------------
+   14. GRID KARTU DESTINASI
+   ---------------------------------------------------------- */
+.destinasi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-lg);
+}
+
+/*  ----------------------------------------------------------
+   14.5 DISPLAY LIMIT SELECT (Top 10 / Semua)
+   ---------------------------------------------------------- */
+.display-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(253,251,247,0.65), rgba(253,251,247,0.25));
+  box-shadow: 0 2px 12px rgba(44, 34, 30, 0.05);
+}
+
+.display-limit-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.display-limit-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  padding: 0.55rem 2.15rem 0.55rem 0.8rem;
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--clr-surface);
+  color: var(--clr-text-primary);
+
+  font-weight: 700;
+  cursor: pointer;
+
+  /* arah/indikator caret */
+  background-image: linear-gradient(45deg, transparent 50%, rgba(200, 122, 83, 0.9) 50%),
+    linear-gradient(135deg, rgba(200, 122, 83, 0.9) 50%, transparent 50%),
+    linear-gradient(to right, var(--clr-border-dark), var(--clr-border-dark));
+  background-position: calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 12px) calc(50% - 2px),
+    calc(100% - 26px) 50%;
+  background-size: 6px 6px, 6px 6px, 1px 18px;
+  background-repeat: no-repeat;
+
+  transition: transform var(--transition-fast), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.display-limit-select:hover {
+  border-color: var(--clr-accent-dim);
+}
+
+.display-limit-select:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(200, 122, 83, 0.12);
+  outline: none;
+}
+
+
+/* ----------------------------------------------------------
+   15. KARTU DESTINASI — Gaya Kliping Majalah / Kartu Pos
+   ---------------------------------------------------------- */
+.destinasi-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-top: 3px solid var(--clr-border-2);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-top-color var(--transition-normal);
+  animation: cardEntrance 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  box-shadow: var(--shadow-card);
+}
+
+/* Stagger delay untuk kartu masuk */
+.destinasi-card:nth-child(1)  { animation-delay: 0.05s; }
+.destinasi-card:nth-child(2)  { animation-delay: 0.10s; }
+.destinasi-card:nth-child(3)  { animation-delay: 0.15s; }
+.destinasi-card:nth-child(4)  { animation-delay: 0.20s; }
+.destinasi-card:nth-child(5)  { animation-delay: 0.25s; }
+.destinasi-card:nth-child(6)  { animation-delay: 0.30s; }
+.destinasi-card:nth-child(7)  { animation-delay: 0.35s; }
+.destinasi-card:nth-child(8)  { animation-delay: 0.40s; }
+.destinasi-card:nth-child(9)  { animation-delay: 0.45s; }
+.destinasi-card:nth-child(10) { animation-delay: 0.50s; }
+
+.destinasi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-top-color: var(--clr-accent);
+}
+
+/* Ranking badge — ala angka halaman majalah */
+.card-rank {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--clr-accent);
+  opacity: 0.10;
+  line-height: 1;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+/* Header kartu: nama + lokasi */
+.card-header {
+  margin-bottom: var(--space-md);
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--clr-text-primary);
+  line-height: 1.3;
+  margin-bottom: 5px;
+  padding-right: 2.5rem;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+}
+
+.card-location-sep {
+  opacity: 0.35;
+}
+
+/* Tag Tipe + UNESCO + Musim — gaya label cetak */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: var(--space-md);
+}
+
+.ctag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 0; /* Sudut tajam gaya cetak */
+  border: 1px solid;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Tag Tipe — dusty blue (menggantikan biru digital) */
+.ctag--type {
+  color: var(--clr-blue-dust);
+  border-color: rgba(90, 124, 142, 0.35);
+  background: var(--clr-blue-dim);
+}
+
+/* Tag UNESCO — emas keramik */
+.ctag--unesco {
+  color: var(--clr-gold-muted);
+  border-color: rgba(201, 168, 76, 0.35);
+  background: var(--clr-gold-dim);
+}
+
+/* Tag Musim — sage/zaitun (menggantikan teal) */
+.ctag--season {
+  color: var(--clr-sage);
+  border-color: rgba(77, 98, 81, 0.35);
+  background: var(--clr-sage-dim);
+}
+
+/* Divider garis tipis seperti kolom koran */
+.card-divider {
+  height: 1px;
+  background: var(--clr-border);
+  margin: var(--space-md) 0;
+}
+
+/* Grid statistik — seperti tabel ringkas koran */
+.card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clr-text-primary);
+}
+
+/* Warna biaya: terracotta muda */
+.stat-value--cost {
+  color: var(--clr-accent);
+}
+
+/* Warna rating: sage */
+.stat-value--rating {
+  color: var(--clr-sage);
+}
+
+/* ----------------------------------------------------------
+   16. MATCH SCORE BAR — Garis Elegan Emas Keramik
+   ---------------------------------------------------------- */
+.card-match {
+  margin-top: var(--space-md);
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.match-label {
+  font-size: 0.68rem;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.match-percent {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--clr-accent);
+}
+
+/* Track tipis seperti garis bawah teks editorial */
+.match-bar-track {
+  width: 100%;
+  height: 2px; /* Lebih tipis — elegan */
+  border-radius: 0;
+  background: var(--clr-border);
+  overflow: hidden;
+}
+
+/* Fill: garis lurus emas keramik — tidak ada gradasi digital */
+.match-bar-fill {
+  height: 100%;
+  border-radius: 0;
+  background: var(--clr-gold);
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----------------------------------------------------------
+   17. EMPTY STATE — Gaya Halaman Kosong Jurnal
+   ---------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+  gap: var(--space-md);
+  animation: fadeIn 0.6s ease both;
+}
+
+.empty-globe {
+  font-size: 3.5rem;
+  animation: float 5s ease-in-out infinite;
+  filter: grayscale(20%);
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--clr-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.empty-desc {
+  font-size: 0.9rem;
+  color: var(--clr-text-secondary);
+  max-width: 380px;
+  line-height: 1.8;
+}
+
+.empty-desc strong {
+  color: var(--clr-accent);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   18. EVALUATION SECTION — Catatan Kaki Statistik Jurnal
+       Tampil seperti kolom ringkasan di bagian bawah halaman
+       majalah — natural, menyatu, bukan panel komputer.
+   ---------------------------------------------------------- */
+.evaluation-section {
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl) var(--space-2xl) var(--space-lg);
+  border-top: 2px solid var(--clr-border-dark);
+  background: var(--clr-surface);
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* ── Header: judul rubrik kecil + badge mode filter ── */
+.evaluation-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* "Evaluasi Sistem" — label rubrik gaya koran */
+.evaluation-title {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--clr-text-muted);
+  margin: 0;
+}
+
+/* Badge mode KBF — label kecil di sebelah judul */
+.eval-mode-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border: 1px solid var(--clr-border-2);
+  color: var(--clr-text-muted);
+  background: var(--clr-bg-alt);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+
+/* Deskripsi ringkas di bawah header */
+.evaluation-desc {
+  font-size: 0.82rem;
+  color: var(--clr-text-secondary);
+  font-style: italic;
+  font-family: var(--font-display);
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+.evaluation-desc strong {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+
+/* ── Grid tiga metrik — baris horizontal ── */
+.eval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: var(--space-xl);
+
+  /* Garis pembatas seperti kolom koran */
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* Setiap kolom metrik */
+.eval-metric-item {
+  flex: 1;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--clr-border);
+  transition: background var(--transition-fast);
+}
+
+.eval-metric-item:last-child {
+  border-right: none;
+}
+
+.eval-metric-item:hover {
+  background: rgba(200, 122, 83, 0.03);
+}
+
+/* F1: kolom terakhir, sedikit lebih menonjol */
+.eval-metric-item--f1 {
+  background: rgba(200, 122, 83, 0.025);
+  border: none;
+}
+
+.eval-metric-item--f1:hover {
+  background: rgba(200, 122, 83, 0.05);
+}
+
+/* ── Dalam setiap kolom metrik ── */
+.eval-metric-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: 2px;
+}
+
+/* Label nama metrik: "Precision@10" dst */
+.eval-metric-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--clr-text-muted);
+  font-weight: 700;
+  font-family: var(--font-body);
+}
+
+/* Angka besar — serif italic, seperti angka statistik cetak */
+.eval-metric-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--clr-text-primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* F1: angka terracotta — lebih menonjol */
+.eval-metric-item--f1 .eval-metric-value {
+  color: var(--clr-accent);
+}
+
+/* Progress bar — garis tipis 2px di bawah angka */
+.eval-metric-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--clr-border);
+  border-radius: 0;
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.eval-metric-fill {
+  height: 100%;
+  background: var(--clr-gold);
+  border-radius: 0;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eval-metric-item--f1 .eval-metric-fill {
+  background: var(--clr-accent);
+}
+
+/* ── Catatan kaki metodologi — paling bawah ── */
+.eval-footnote {
+  font-size: 0.72rem;
+  color: var(--clr-text-light);
+  font-style: italic;
+  font-family: var(--font-display);
+  line-height: 1.6;
+  padding-top: var(--space-sm);
+  border-top: 1px dashed var(--clr-border);
+  margin: 0;
+}
+
+/* ----------------------------------------------------------
+   19. FOOTER — Kop Halaman Jurnal
+   ---------------------------------------------------------- */
+.site-footer {
+  border-top: 2px solid var(--clr-border-dark);
+  padding: var(--space-xl);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  background: var(--clr-bg-alt);
+}
+
+.footer-inner p {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.footer-inner strong {
+  color: var(--clr-text-primary);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------
+   20. ANIMASI & KEYFRAMES
+   ---------------------------------------------------------- */
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}
+
+/* Titik eyebrow — sekarang diam, tidak pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.5; }
+}
+
+/* Melayang pelan — empty state globe */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ----------------------------------------------------------
+   21. UTILITAS DISPLAY HELPER
+   ---------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------
+   22. RESPONSIVE — MOBILE & TABLET
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+  .site-header {
+    padding: var(--space-2xl) var(--space-md) var(--space-xl);
+  }
+
+  .main-container {
+    padding: var(--space-2xl) var(--space-md);
+    gap: var(--space-2xl);
+  }
+
+  .search-panel {
+    padding: var(--space-lg);
+  }
+
+  .search-panel-header {
+    gap: var(--space-md);
+  }
+
+  .panel-number {
+    font-size: 2.8rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .destinasi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-tags {
+    gap: var(--space-xs);
+    font-size: 0.65rem;
+  }
+
+  .ftag {
+    padding: 3px 8px;
+  }
+
+  /* Eval metrics: stack vertikal di layar kecil */
+  .eval-metrics {
+    flex-direction: column;
+  }
+
+  .eval-metric-item {
+    border-right: none;
+    border-bottom: 1px solid var(--clr-border);
+    padding: var(--space-md) 0;
+  }
+
+  .eval-metric-item:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 3.8rem;
+  }
+
+  .quick-examples {
+    gap: var(--space-xs);
+  }
+
+  .quick-btn {
+    font-size: 0.73rem;
+    padding: 4px 10px;
+  }
+
+  .eval-metric-value {
+    font-size: 1.7rem;
+  }
+}
+
+/* ----------------------------------------------------------
+   23. SCROLLBAR KUSTOM (Webkit) — Minimalis Natural
+   ---------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--clr-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--clr-border-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-text-light);
+}
+
+/* ----------------------------------------------------------
+   24. SELEKSI TEKS — Terracotta Lembut
+   ---------------------------------------------------------- */
+::selection {
+  background: rgba(200, 122, 83, 0.18);
+  color: var(--clr-text-primary);
+}

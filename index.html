@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourismAsing — Rekomendasi Destinasi Mancanegara</title>
+
+  <!-- Google Fonts: Playfair Display (editorial serif) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== LATAR BELAKANG DEKORATIF ========== -->
+  <div class="bg-grain"></div>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- ========== HEADER / HERO SECTION ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Label rubrik editorial -->
+      <div class="header-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Popular Tourist Destinations</span>
+        <span class="eyebrow-dot"></span>
+      </div>
+
+      <!-- Judul Utama — gaya masthead majalah -->
+      <h1 class="site-title">
+        <span class="title-line-1">Tourism</span><!--
+       --><span class="title-ai">Asing</span>
+      </h1>
+
+      <!-- Sub judul — italic, serif, hangat -->
+      <p class="site-subtitle">
+        Temukan berbagai destinasi impian mancanegara<br />
+        yang paling pas dengan gaya liburan Anda.
+      </p>
+
+      <!-- Tag fitur — seperti daftar rubrik majalah -->
+      <div class="feature-tags">
+        <span class="ftag">Type Destination</span>
+        <span class="ftag-sep">×</span>
+        <span class="ftag">Best Season</span>
+        <span class="ftag-sep">×</span>
+        <span class="ftag">Continent</span>
+        <span class="ftag-sep">×</span>
+        <span class="ftag">Avg Cost</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== AREA UTAMA PENCARIAN ========== -->
+  <main class="main-container">
+
+    <!-- Panel Input NLI -->
+    <section class="search-panel" aria-label="Panel Pencarian Destinasi">
+
+      <div class="search-panel-header">
+        <div class="panel-number">01</div>
+        <div class="panel-title-group">
+          <h2 class="panel-title">Preferensi Perjalanan</h2>
+          <p class="panel-desc">
+            Tuliskan keinginan perjalanan Anda dalam Bahasa Inggris — bebas dan alami. Sebutkan tipe destinasi, musim, benua, anggaran harian, dan hal-hal yang paling Anda rindukan dari sebuah perjalanan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Textarea Natural Language Input -->
+      <div class="nli-wrapper">
+        <textarea
+          id="nli-input"
+          class="nli-textarea"
+          rows="4"
+          spellcheck="false"
+          placeholder="e.g. I want to visit a beach destination in Asia during summer with a budget of 150 USD per day, preferably a UNESCO-listed site..."
+          aria-label="Masukkan kueri pencarian destinasi wisata"
+        ></textarea>
+        <!-- Dekorasi sudut textarea -->
+        <div class="nli-corner nli-corner--tl"></div>
+        <div class="nli-corner nli-corner--br"></div>
+      </div>
+
+      <!-- Contoh Kueri Cepat -->
+      <div class="quick-examples">
+        <span class="quick-label">Coba contoh:</span>
+        <button class="quick-btn" data-query="I want to visit adventure destinations in South America during summer, with a budget around 200 USD">
+          Adventure South America
+        </button>
+        <button class="quick-btn" data-query="I want to visit historical and UNESCO-listed sites in Oceania for winter travel, with a budget of around 320 USD per day">
+          Historic Oceania Winter
+        </button>
+        <button class="quick-btn" data-query="I prefer nature destinations in Asia during summer, with a budget about 120 USD per day">
+          Nature Asia Summer
+        </button>
+
+        <button class="quick-btn" data-query="City destinations in North America during autumn, budget 250 USD">
+          City North America
+        </button>
+      </div>
+
+      <!-- Tombol Aksi + Filter Tampilan -->
+      <div class="action-buttons">
+        <div class="display-limit">
+          <label for="display-limit-select" class="display-limit-label">Tampilkan</label>
+          <select id="display-limit-select" class="display-limit-select" aria-label="Pilih jumlah hasil yang ditampilkan">
+            <option value="top10" selected>Top 10</option>
+            <option value="all">Semua</option>
+          </select>
+        </div>
+
+        <button id="btn-cari" class="btn-primary" aria-label="Cari rekomendasi destinasi">
+
+          <span class="btn-icon">
+            <!-- Ikon kompas SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </span>
+          <span class="btn-text">Cari Rekomendasi</span>
+          <span class="btn-shimmer"></span>
+        </button>
+
+        <button id="btn-reset" class="btn-secondary" aria-label="Reset pencarian">
+          <span class="btn-icon">
+            <!-- Ikon reset SVG -->
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+            </svg>
+          </span>
+          Reset
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ========== AREA HASIL ========== -->
+    <section class="results-section" aria-label="Hasil Rekomendasi">
+
+      <!-- Loading State -->
+      <div id="loading" class="loading-state" aria-live="polite" hidden>
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring spinner-ring--2"></div>
+          <div class="spinner-ring spinner-ring--3"></div>
+        </div>
+        <p class="loading-text">Menyisir lembar jurnal pariwisata<span class="loading-dots"></span></p>
+        <p class="loading-sub">Mencocokkan profil perjalanan Anda</p>
+      </div>
+
+      <!-- Info Status Filter KBF -->
+      <div id="info-filter" class="filter-info-bar" hidden aria-live="polite">
+        <div class="filter-info-inner">
+          <span class="filter-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+          </span>
+          <span id="info-filter-text"></span>
+        </div>
+      </div>
+
+      <!-- Panel Header Hasil -->
+      <div id="results-header" class="results-header" hidden>
+        <div class="panel-number">02</div>
+        <div class="panel-title-group">
+          <h2 class="panel-title">Pilihan Terbaik Untukmu</h2>
+          <p class="panel-desc" id="results-count-text">Menampilkan 10 rekomendasi terbaik berdasarkan profilmu.</p>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Rekomendasi -->
+      <div id="hasil-rekomendasi" class="destinasi-grid" aria-label="Daftar destinasi rekomendasi"></div>
+
+      <!-- Panel Evaluasi Metrik (Precision, Recall, F1) — Auto-calculated -->
+      <section id="evaluation-results" class="evaluation-section" hidden>
+        <!-- Metrics will be populated automatically by JavaScript -->
+      </section>
+
+      <!-- State kosong / welcome -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-globe">🌍</div>
+        <h3 class="empty-title">Dunia Menantimu</h3>
+        <p class="empty-desc">Tuliskan preferensi perjalananmu di atas dan biarkan jurnal ini menemukan destinasi sempurna dari <strong>2.000+ tempat</strong> di seluruh penjuru dunia.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========== FOOTER — Kolofon Jurnal ========== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        <strong>TourismAsing</strong> — Ahmad Afha Assalami (230411100124)
+        &nbsp;·&nbsp; Dataset: 2.000 Popular Tourist Destinations and Their Features (Kaggle)
+        &nbsp;·&nbsp; Metode: KBF + CBF
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========== SKRIP EKSTERNAL ========== -->
+  <!--
+    URUTAN PEMANGGILAN WAJIB DIPERTAHANKAN:
+    1. data.js        → dataset TOURIST_DATASET (variabel global)
+    2. js/state.js    → AppState (harus ada sebelum modul lain)
+    3. js/preprocessing.js → Fase 1: normalisasi + encoding
+    4. js/nli.js      → Fase 2: parsing Natural Language Input
+    5. js/kbf.js      → Fase 3: Knowledge-Based Filtering
+    6. js/cbf.js      → Fase 4: Content-Based Filtering (Cosine Similarity)
+    7. js/scoring.js  → Fase 5: Weighted Scoring & Sorting
+    8. js/renderer.js → Fase 6: DOM Manipulation & Rendering kartu
+    9. js/evaluation.js → Evaluasi metrik (Precision, Recall, F1)
+    10. js/main.js    → Orkestrator: event listeners + pipeline utama
+  -->
+  <script src="data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/preprocessing.js"></script>
+  <script src="js/nli.js"></script>
+  <script src="js/kbf.js"></script>
+  <script src="js/cbf.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/evaluation.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
